@@ -1,0 +1,5 @@
+chromadb==1.5.9
+tokenizers==0.23.3  # chromadb 1.5.9 needs a version before 1.0
+requests
+fastapi
+uvicorn
