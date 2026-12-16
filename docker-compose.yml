@@ -1,0 +1,39 @@
+name: rag-assistant
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      - ollama
+    volumes:
+      - chroma_data:/app/chroma_data
+    healthcheck:
+      # python:3.11-slim has no curl, so the check uses Python
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://backend:8000
+    depends_on:
+      - backend
+
+  ollama:
+    image: ollama/ollama
+    ports:
+      # 11435 on my Mac, because the Ollama app already uses 11434
+      - "11435:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  chroma_data:
+  ollama_models:
