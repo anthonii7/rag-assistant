@@ -47,7 +47,9 @@ def show_sources(sources, confidence):
     with st.expander(f"Sources ({len(sources)})"):
         for s in sources:
             st.markdown(f"**{s['source']}** (distance {s['distance']:.3f})")
-            st.write(s["text"][:300] + ("..." if len(s["text"]) > 300 else ""))
+            # remove the "#" heading marks so the notes show as plain text, not big titles
+            text = " ".join(line.lstrip("#").strip() for line in s["text"].splitlines())
+            st.caption(text[:300] + ("..." if len(text) > 300 else ""))
 
 
 # --- Sidebar ---
