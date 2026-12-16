@@ -1,5 +1,6 @@
 """Basic API tests. They don't need Ollama running - /health just reports it as unavailable."""
 
+import rag
 from fastapi.testclient import TestClient
 from main import app
 
@@ -33,3 +34,13 @@ def test_stats_has_document_count():
 def test_empty_question_is_rejected():
     response = client.post("/ask", json={"question": "   "})
     assert response.status_code == 422
+
+
+def test_ask_returns_503_when_ollama_is_down(monkeypatch):
+    def ollama_down(question, n_results=None, max_distance=None):
+        raise rag.OllamaError("Ollama is not running.")
+
+    monkeypatch.setattr(rag, "answer_question", ollama_down)
+    response = client.post("/ask", json={"question": "What is a JOIN?"})
+    assert response.status_code == 503
+    assert "Ollama" in response.json()["detail"]
