@@ -15,12 +15,11 @@ import os
 
 import chromadb
 import requests
+from config import settings
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, field_validator
-
-from config import settings
 from my_rag import load_documents
+from pydantic import BaseModel, Field, field_validator
 
 # --- Config (all values come from config.py / environment variables) ---
 OLLAMA_URL = settings.OLLAMA_URL
@@ -91,6 +90,7 @@ class IngestResponse(BaseModel):
 
 
 class StatsResponse(BaseModel):
+    document_count: int
     chunk_count: int
     source_files: list[str]
     llm_model: str
@@ -197,7 +197,7 @@ def stats():
     sources = []
     if count:
         sources = sorted({m["source"] for m in collection.get(include=["metadatas"])["metadatas"]})
-    return StatsResponse(chunk_count=count, source_files=sources, llm_model=MODEL,
+    return StatsResponse(document_count=count, chunk_count=count, source_files=sources, llm_model=MODEL,
                          embedding_model=EMBEDDING_MODEL, collection=COLLECTION_NAME)
 
 
@@ -208,7 +208,7 @@ def health():
     try:
         documents = get_collection().count()
         chroma_ok = True
-    except Exception:
+    except (ValueError, RuntimeError, OSError):
         chroma_ok = False
 
     ollama_ok = False
