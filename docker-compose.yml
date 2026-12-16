@@ -10,6 +10,9 @@ services:
       - ollama
     volumes:
       - chroma_data:/app/chroma_data
+      # ChromaDB downloads its embedding model here the first time it embeds text.
+      # Keeping it in a volume means a rebuilt container doesn't download it again.
+      - chroma_cache:/root/.cache/chroma
     healthcheck:
       # python:3.11-slim has no curl, so the check uses Python
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
@@ -36,4 +39,5 @@ services:
 
 volumes:
   chroma_data:
+  chroma_cache:
   ollama_models:
