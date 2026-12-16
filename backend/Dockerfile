@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY config.py my_rag.py main.py ./
+COPY config.py rag.py main.py ./
 COPY docs/ ./docs/
 
 EXPOSE 8000
