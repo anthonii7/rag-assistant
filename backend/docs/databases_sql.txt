@@ -1,0 +1,25 @@
+Databases and SQL
+
+What a relational database is
+A relational database stores data in tables made of rows and columns. Each table holds one kind of thing, like users or orders. A row is one record and a column is one field of that record. SQLite stores the whole database in a single file, which makes it great for learning and small projects. PostgreSQL is a full database server used by most production applications.
+
+Primary keys and foreign keys
+A primary key is a column that uniquely identifies each row, usually an id that counts up automatically. A foreign key is a column in one table that points to the primary key of another table. For example, an orders table has a user_id column that links each order to the user who placed it. Foreign keys are how relational databases connect data without copying it everywhere.
+
+Basic SQL statements
+SELECT reads data, INSERT adds rows, UPDATE changes rows, and DELETE removes rows. A WHERE clause limits which rows are affected. Forgetting the WHERE clause on an UPDATE or DELETE changes every row in the table, which is one of the most common and painful mistakes. ORDER BY sorts results and LIMIT controls how many rows come back.
+
+JOINs
+A JOIN combines rows from two tables based on a related column. An INNER JOIN returns only rows that have a match in both tables. A LEFT JOIN returns every row from the left table and fills in NULL when the right table has no match, which is useful for questions like which users have never placed an order. Joining on the foreign key to primary key relationship is the most common pattern.
+
+Aggregate functions
+COUNT, SUM, AVG, MIN, and MAX calculate one value from many rows. GROUP BY splits rows into groups so the aggregate is calculated per group, for example total sales per customer. HAVING filters groups after they are aggregated, while WHERE filters individual rows before grouping.
+
+Normalization
+Normalization means organizing tables so each fact is stored in one place. If a customer's address is repeated on every order, changing it means updating many rows and risking mismatched data. Moving the address into a customers table and linking orders by customer id fixes that.
+
+Using SQL from Python
+The sqlite3 module connects Python to a SQLite database. You create a connection, get a cursor, run SQL with execute, and call commit to save changes. Values should always be passed as parameters using question mark placeholders instead of building the SQL string with f-strings. Building SQL from user input with string formatting allows SQL injection, where a user types SQL code that the database runs.
+
+SQLAlchemy
+SQLAlchemy is an ORM, which stands for object relational mapper. It lets you define tables as Python classes and work with rows as objects instead of writing raw SQL. A session tracks the changes you make and writes them to the database when you commit. FastAPI projects often use SQLAlchemy models for the database and Pydantic models for the API.
