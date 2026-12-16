@@ -1,0 +1,8 @@
+__pycache__
+*.pyc
+.env
+venv
+chroma_data
+rag_chroma
+rag_api_db
+.DS_Store
