@@ -41,6 +41,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # Pull the base image from Google's public Docker Hub mirror (no login needed),
+      # so the build doesn't depend on Docker Hub's login on the shared runner
+      - name: Get the python:3.11-slim base image
+        run: |
+          docker logout || true
+          docker pull mirror.gcr.io/library/python:3.11-slim
+          docker tag mirror.gcr.io/library/python:3.11-slim python:3.11-slim
+
       - name: Build backend image
         run: docker build -t rag-backend ./backend
 
