@@ -1,0 +1,191 @@
+
+========== 0. Stop the earlier stack so ports 8000 and 11435 are free ==========
+ Container my-rag-pipeline-backend-1 Stopping 
+ Container my-rag-pipeline-backend-1 Stopped 
+ Container my-rag-pipeline-backend-1 Removing 
+ Container my-rag-pipeline-backend-1 Removed 
+ Container my-rag-pipeline-ollama-1 Stopping 
+ Container my-rag-pipeline-ollama-1 Stopped 
+ Container my-rag-pipeline-ollama-1 Removing 
+ Container my-rag-pipeline-ollama-1 Removed 
+ Network my-rag-pipeline_default Removing 
+ Network my-rag-pipeline_default Removed 
+
+========== 1. docker compose up --build ==========
+ Image rag-assistant-backend Building 
+ Image rag-assistant-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 999B done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 338B done
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 538B done
+#3 DONE 0.0s
+
+#4 [backend internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.0s
+
+#5 [frontend internal] load .dockerignore
+#5 transferring context: 112B done
+#5 DONE 0.0s
+
+#6 [backend internal] load .dockerignore
+#6 transferring context: 112B done
+#6 DONE 0.0s
+
+#7 [backend 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#7 DONE 0.0s
+
+#8 [backend internal] load build context
+#8 transferring context: 34.47kB done
+#8 DONE 0.0s
+
+#9 [frontend internal] load build context
+#9 transferring context: 3.84kB done
+#9 DONE 0.0s
+
+#10 [frontend 2/7] WORKDIR /app
+#10 CACHED
+
+#11 [backend 4/7] COPY requirements.txt .
+#11 CACHED
+
+#12 [backend 3/7] RUN apt-get update && apt-get install -y --no-install-recommends     build-essential     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt
+#13 CACHED
+
+#14 [frontend 3/5] COPY requirements.txt .
+#14 DONE 0.0s
+
+#15 [backend 6/7] COPY config.py my_rag.py main.py ./
+#15 DONE 0.0s
+
+#16 [backend 7/7] COPY docs/ ./docs/
+#16 DONE 0.0s
+
+#17 [frontend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#17 ...
+
+#18 [backend] exporting to image
+#18 exporting layers 0.0s done
+#18 exporting manifest sha256:72a33a8fd3f57c91f198c4a2ab791dc59d77ca9b99ec7849cf85a651691c9c70 done
+#18 exporting config sha256:feeda1f2d276090a765cf4658c7dac189dbaed2b2a8d0610e39d38819c11fdee done
+#18 exporting attestation manifest sha256:afff6c2aeff832d750c906101016f51c2e344d0d085161369ac3b91332a8a357 done
+#18 exporting manifest list sha256:2e98041e303a65a0aed696e80b36f3a9cc5d2f919ed39d0bd8e4becadf3e3288 done
+#18 naming to docker.io/library/rag-assistant-backend:latest done
+#18 unpacking to docker.io/library/rag-assistant-backend:latest 0.0s done
+#18 DONE 0.1s
+
+#19 [backend] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#17 [frontend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#17 0.913 Collecting streamlit (from -r requirements.txt (line 1))
+#17 1.019 Collecting requests (from -r requirements.txt (line 2))
+#17 1.077 Collecting altair!=5.4.0,!=5.4.1,<7,>=5.0.0 (from streamlit->-r requirements.txt (line 1))
+#17 1.117 Collecting click<9,>=7.0 (from streamlit->-r requirements.txt (line 1))
+#17 1.587 Collecting numpy<3,>=1.25.0 (from streamlit->-r requirements.txt (line 1))
+#17 1.601 Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.11/site-packages (from streamlit->-r requirements.txt (line 1)) (26.4)
+#17 1.897 Collecting pandas<4,>=1.5.3 (from streamlit->-r requirements.txt (line 1))
+#17 2.249 Collecting pillow<14,>=9.2.0 (from streamlit->-r requirements.txt (line 1))
+#17 2.299 Collecting pydeck<1,>=0.8.0b4 (from streamlit->-r requirements.txt (line 1))
+#17 2.589 Collecting protobuf<8,>=5.26.1 (from streamlit->-r requirements.txt (line 1))
+#17 2.755 Collecting pyarrow!=25.0.0,<27,>=12.0.0 (from streamlit->-r requirements.txt (line 1))
+#17 2.803 Collecting typing-extensions<5,>=4.10.0 (from streamlit->-r requirements.txt (line 1))
+#17 2.852 Collecting starlette<2,>=0.46.0 (from streamlit->-r requirements.txt (line 1))
+#17 2.921 Collecting uvicorn<1,>=0.30.0 (from streamlit->-r requirements.txt (line 1))
+#17 2.960 Collecting anyio<5,>=4.0.0 (from streamlit->-r requirements.txt (line 1))
+#17 2.998 Collecting python-multipart<1,>=0.0.10 (from streamlit->-r requirements.txt (line 1))
+#17 3.204 Collecting websockets<18,>=12.0.0 (from streamlit->-r requirements.txt (line 1))
+#17 3.230 Collecting itsdangerous<3,>=2.1.2 (from streamlit->-r requirements.txt (line 1))
+#17 3.337 Collecting watchdog<8,>=2.1.5 (from streamlit->-r requirements.txt (line 1))
+#17 3.598 Collecting charset_normalizer<4,>=2 (from requests->-r requirements.txt (line 2))
+#17 3.644 Collecting idna<4,>=2.5 (from requests->-r requirements.txt (line 2))
+#17 3.706 Collecting urllib3<3,>=1.26 (from requests->-r requirements.txt (line 2))
+#17 3.743 Collecting certifi>=2023.5.7 (from requests->-r requirements.txt (line 2))
+#17 3.799 Collecting jinja2 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit->-r requirements.txt (line 1))
+#17 3.841 Collecting jsonschema>=4.18.0 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit->-r requirements.txt (line 1))
+#17 3.926 Collecting narwhals>=2.4.0 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit->-r requirements.txt (line 1))
+#17 3.984 Collecting python-dateutil>=2.9.0 (from pandas<4,>=1.5.3->streamlit->-r requirements.txt (line 1))
+#17 4.045 Collecting h11>=0.8 (from uvicorn<1,>=0.30.0->streamlit->-r requirements.txt (line 1))
+#17 4.159 Collecting MarkupSafe>=2.0 (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit->-r requirements.txt (line 1))
+#17 4.222 Collecting attrs>=22.2.0 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit->-r requirements.txt (line 1))
+#17 4.250 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit->-r requirements.txt (line 1))
+#17 4.339 Collecting referencing>=0.28.4 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit->-r requirements.txt (line 1))
+#17 4.756 Collecting rpds-py>=0.25.0 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit->-r requirements.txt (line 1))
+#17 4.793 Collecting tzdata (from python-dateutil>=2.9.0->pandas<4,>=1.5.3->streamlit->-r requirements.txt (line 1))
+#17 66.90 Installing collected packages: websockets, watchdog, urllib3, tzdata, typing-extensions, rpds-py, python-multipart, pyarrow, protobuf, pillow, numpy, narwhals, MarkupSafe, itsdangerous, idna, h11, click, charset_normalizer, certifi, attrs, uvicorn, requests, referencing, python-dateutil, jinja2, anyio, starlette, pydeck, pandas, jsonschema-specifications, jsonschema, altair, streamlit
+#17 71.63 Successfully installed MarkupSafe-3.0.4 altair-6.4.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 h11-0.16.0 idna-3.22 itsdangerous-2.2.0 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 narwhals-2.31.0 numpy-2.4.6 pandas-3.1.2 pillow-13.0.0 protobuf-7.37.0 pyarrow-26.0.1 pydeck-0.9.4 python-dateutil-4.0.0 python-multipart-0.0.34 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 starlette-1.10.0 streamlit-1.68.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1 uvicorn-0.58.0 watchdog-7.1.1 websockets-17.4
+#17 71.63 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#17 71.71 
+#17 71.71 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#17 71.71 [notice] To update, run: pip install --upgrade pip
+#17 DONE 72.2s
+
+#20 [frontend 5/5] COPY app.py .
+#20 DONE 0.0s
+
+#21 [frontend] exporting to image
+#21 exporting layers
+#21 exporting layers 7.2s done
+#21 exporting manifest sha256:deba3765bb7b030feaad23e2b58c44f207bcb3f79116c926a76f120f7c1bd727 done
+#21 exporting config sha256:691e4c404c68cf5b47982ada51a63f776f0baf4e5579535a94482724130b8464 done
+#21 exporting attestation manifest sha256:abb860d3da47767c2d187b9dfacffeb7a5d391f3351fb4ada86c57b196ec09e5 done
+#21 exporting manifest list sha256:13717ddd62bb3cab9bf4bc4b529130fadd624b49b3c01b8910d71f9bb72f70ee done
+#21 naming to docker.io/library/rag-assistant-frontend:latest done
+#21 unpacking to docker.io/library/rag-assistant-frontend:latest
+#21 unpacking to docker.io/library/rag-assistant-frontend:latest 1.4s done
+#21 DONE 8.7s
+
+#22 [frontend] resolving provenance for metadata file
+#22 DONE 0.0s
+ Image rag-assistant-backend Built 
+ Image rag-assistant-frontend Built 
+ Volume rag-assistant_ollama_models Creating 
+ Network rag-assistant_default Creating 
+ Volume rag-assistant_chroma_data Creating 
+ Volume rag-assistant_ollama_models Created 
+ Volume rag-assistant_chroma_data Created 
+ Network rag-assistant_default Created 
+ Container rag-assistant-ollama-1 Creating 
+ Container rag-assistant-ollama-1 Created 
+ Container rag-assistant-backend-1 Creating 
+ Container rag-assistant-backend-1 Created 
+ Container rag-assistant-frontend-1 Creating 
+ Container rag-assistant-frontend-1 Created 
+ Container rag-assistant-ollama-1 Starting 
+ Container rag-assistant-ollama-1 Started 
+ Container rag-assistant-backend-1 Starting 
+ Container rag-assistant-backend-1 Started 
+ Container rag-assistant-frontend-1 Starting 
+ Container rag-assistant-frontend-1 Started 
+NAME                       IMAGE                    COMMAND                  SERVICE    CREATED         STATUS                            PORTS
+rag-assistant-backend-1    rag-assistant-backend    "uvicorn main:app --…"   backend    2 seconds ago   Up 2 seconds (health: starting)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+rag-assistant-frontend-1   rag-assistant-frontend   "streamlit run app.p…"   frontend   2 seconds ago   Up 2 seconds                      0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+rag-assistant-ollama-1     ollama/ollama            "/bin/ollama serve"      ollama     2 seconds ago   Up 2 seconds                      0.0.0.0:11435->11434/tcp, [::]:11435->11434/tcp
+
+========== 2. Model in the Ollama container ==========
+Copying llama3.2:1b from the my-rag-pipeline volume...
+NAME           ID              SIZE      MODIFIED       
+llama3.2:1b    baf6a787fdff    1.3 GB    44 minutes ago    
+
+========== 3. Backend health ==========
+{"status":"healthy","chromadb":true,"ollama":"connected","model_available":true,"ollama_url":"http://ollama:11434","documents":0}
+
+========== 4. Frontend can reach the backend (from inside the frontend container) ==========
+{'status': 'healthy', 'chromadb': True, 'ollama': 'connected', 'model_available': True, 'ollama_url': 'http://ollama:11434', 'documents': 0}
+
+========== 5. Frontend page ==========
+http://localhost:8501 returned 200
+
+========== 6. Backend healthcheck status ==========
+starting
+
+========== Done. Open http://localhost:8501 ==========
